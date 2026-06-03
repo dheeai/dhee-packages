@@ -1,0 +1,42 @@
+{
+  "name": "@dhee_ai/youtube-short-bundle",
+  "version": "0.1.0",
+  "description": "Dhee bundle for creating YouTube Shorts from a story or idea.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "keywords": [
+    "dhee",
+    "dhee-bundle",
+    "youtube-shorts",
+    "short-form-video",
+    "video-generation"
+  ],
+  "files": [
+    "bundle",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node scripts/validate.mjs"
+  },
+  "dhee": {
+    "type": "bundle",
+    "bundleId": "youtube_short_text_video",
+    "bundleDir": "./bundle"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dheeai/dhee-packages.git",
+    "directory": "youtube-short-bundle"
+  },
+  "bugs": {
+    "url": "https://github.com/dheeai/dhee-packages/issues"
+  },
+  "homepage": "https://github.com/dheeai/dhee-packages/tree/main/youtube-short-bundle#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

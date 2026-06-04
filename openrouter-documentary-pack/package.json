@@ -1,0 +1,50 @@
+{
+  "name": "@dhee_ai/openrouter-documentary-pack",
+  "version": "0.1.1",
+  "description": "Dhee bundle and OpenRouter runners for YouTube-style documentary videos.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "keywords": [
+    "dhee",
+    "dhee-bundle",
+    "dhee-runner",
+    "openrouter",
+    "documentary",
+    "youtube",
+    "video-generation",
+    "image-generation"
+  ],
+  "files": [
+    "bundle",
+    "runners",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node scripts/validate.mjs"
+  },
+  "dhee": {
+    "type": "bundle",
+    "bundleId": "openrouter_youtube_documentary",
+    "bundleDir": "./bundle",
+    "runnerDirs": [
+      "./runners/openrouter-image",
+      "./runners/openrouter-video"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dheeai/dhee-packages.git",
+    "directory": "openrouter-documentary-pack"
+  },
+  "bugs": {
+    "url": "https://github.com/dheeai/dhee-packages/issues"
+  },
+  "homepage": "https://github.com/dheeai/dhee-packages/tree/main/openrouter-documentary-pack#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

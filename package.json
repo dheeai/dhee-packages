@@ -6,12 +6,14 @@
   "license": "Apache-2.0",
   "type": "module",
   "workspaces": [
+    "openrouter-documentary-pack",
     "youtube-short-bundle"
   ],
   "scripts": {
     "test": "npm run test --workspaces",
     "validate": "npm test",
-    "pack:youtube-short-bundle": "npm pack --workspace @dhee_ai/youtube-short-bundle"
+    "pack:youtube-short-bundle": "npm pack --workspace @dhee_ai/youtube-short-bundle",
+    "pack:openrouter-documentary-pack": "npm pack --workspace @dhee_ai/openrouter-documentary-pack"
   },
   "repository": {
     "type": "git",
@@ -26,4 +28,3 @@
     "npm": ">=10.0.0"
   }
 }
-

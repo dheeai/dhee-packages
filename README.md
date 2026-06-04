@@ -11,6 +11,7 @@ package, and avoid importing private Dhee engine internals.
 
 | Package | Description |
 | --- | --- |
+| [`@dhee_ai/openrouter-documentary-pack`](./openrouter-documentary-pack) | Combined bundle + OpenRouter image/video runners for YouTube-style documentary videos. |
 | [`@dhee_ai/youtube-short-bundle`](./youtube-short-bundle) | Dhee bundle for creating a 30-second vertical YouTube Short from a story or idea. |
 
 ## Requirements
@@ -39,6 +40,12 @@ Create a local tarball for the YouTube Short bundle:
 npm run pack:youtube-short-bundle
 ```
 
+Create a local tarball for the OpenRouter documentary pack:
+
+```sh
+npm run pack:openrouter-documentary-pack
+```
+
 ## Package Contract
 
 Each Dhee package should include:
@@ -55,4 +62,3 @@ provide those runners.
 ## License
 
 Apache-2.0. See [`LICENSE`](./LICENSE).
-

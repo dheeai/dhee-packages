@@ -68,6 +68,7 @@
       "default": "google/gemini-2.5-flash-image",
       "label": "Image Model",
       "control": "text",
+      "allowCustom": true,
       "placeholder": "google/gemini-2.5-flash-image"
     },
     {
@@ -77,6 +78,7 @@
       "default": "google/veo-3.1",
       "label": "Video Model",
       "control": "text",
+      "allowCustom": true,
       "placeholder": "google/veo-3.1"
     }
   ],

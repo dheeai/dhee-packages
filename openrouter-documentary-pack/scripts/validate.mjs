@@ -79,6 +79,8 @@ assert.equal(openrouterVideoNodes[0].runner.config.modelInput, 'videoModel');
 assert.equal(openrouterImageNodes[0].runner.config.model, undefined);
 assert.equal(openrouterVideoNodes[0].runner.config.model, undefined);
 assert.equal(openrouterVideoNodes[0].runner.config.firstFrameInput, 'segment_image');
+assert.equal(bundle.inputs.find((input) => input.id === 'imageModel')?.allowCustom, true);
+assert.equal(bundle.inputs.find((input) => input.id === 'videoModel')?.allowCustom, true);
 
 const imageRunnerDir = join(root, 'runners/openrouter-image');
 const videoRunnerDir = join(root, 'runners/openrouter-video');

@@ -183,6 +183,9 @@ async function runOpenRouterVideo(ctx) {
     };
   }
 
+  const usage = isRecord(status.usage) ? status.usage : undefined;
+  const requestedDurationSeconds = readPositiveInteger(prepared.value.config, 'duration');
+
   return {
     ok: true,
     outputPath: prepared.value.outputPath,
@@ -201,8 +204,9 @@ async function runOpenRouterVideo(ctx) {
       model: prepared.value.model,
       jobId,
       generationId: readNonEmptyString(status, 'generation_id'),
-      usage: isRecord(status.usage) ? status.usage : undefined,
+      usage,
       usedFirstFrame: prepared.value.usedFirstFrame,
+      requestedDurationSeconds,
       byteLength: bytes.byteLength,
     },
   };

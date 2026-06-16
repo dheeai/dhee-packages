@@ -174,6 +174,29 @@ try {
     aspect_ratio: '16:9',
     image_size: '1K',
   });
+  assert.deepEqual(imagePrepared.value.body.modalities, ['image', 'text']);
+
+  const seedreamPrepared = imageModule.prepareOpenRouterImageRequest({
+    projectDir: tempRoot,
+    node: {
+      id: 'image',
+      kind: 'stage',
+      inputs: [],
+      outputs: { format: 'image', pattern: 'assets/images/out.png' },
+      runner: {
+        tool: 'openrouter.image',
+        config: {
+          outputPath: 'assets/images/out.png',
+          prompt: 'A documentary keyframe.',
+          model: 'bytedance-seed/seedream-4.5',
+        },
+      },
+    },
+    inputs: {},
+    log: () => {},
+  });
+  assert.equal(seedreamPrepared.ok, true);
+  assert.deepEqual(seedreamPrepared.value.body.modalities, ['image']);
 
   globalThis.fetch = async () =>
     new Response(JSON.stringify({

@@ -179,7 +179,7 @@ export function prepareOpenRouterImageRequest(ctx) {
     };
   }
 
-  const modalities = readModalities(config);
+  const modalities = readModalities(config, model);
   if (typeof modalities === 'string') return { ok: false, error: `openrouter.image: ${modalities}` };
 
   const imageConfig = readObject(config, 'imageConfig') ?? {};
@@ -242,9 +242,9 @@ export function decodeBase64DataUrl(dataUrl) {
   return { ok: true, mimeType, bytes };
 }
 
-function readModalities(config) {
+function readModalities(config, model) {
   const raw = config.modalities;
-  if (raw === undefined) return ['image', 'text'];
+  if (raw === undefined) return defaultModalitiesForModel(model);
   if (!Array.isArray(raw)) return 'modalities must be an array when provided';
   const out = [];
   for (const item of raw) {
@@ -253,6 +253,12 @@ function readModalities(config) {
   }
   if (!out.includes('image')) return 'modalities must include "image"';
   return out;
+}
+
+function defaultModalitiesForModel(model) {
+  const normalized = String(model ?? '').trim().toLowerCase();
+  if (/^bytedance-seed\/seedream(?:-|$)/.test(normalized)) return ['image'];
+  return ['image', 'text'];
 }
 
 function resolvePrompt(config, inputs, objectFields) {
